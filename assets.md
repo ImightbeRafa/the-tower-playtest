@@ -23,6 +23,8 @@ The starting point is Steady Orbit, 282edcb. Only the two binary glTF packages b
 
 ## In-engine work
 
-The Iron Vigil playtest adds original walk, sprint, backhand and heavy cut animation, traveler equipment, silverleaf, hinged chests, lantern shafts and synthesized combat and pickup cues. The character package contains eight looks and sixteen clips.
+Broken Halo rebuilds the surveyor, townspeople and bell keepers with original project-authored geometry, vertex paint, textile textures and lighting. The 3D package contains ten looks and sixteen clips. An original AI-generated concept image guided the design and is excluded from the runtime. The assets use the project's existing animation skeleton.
+
+The earlier Iron Vigil playtest added original walk, sprint, backhand and heavy cut animation, traveler equipment, silverleaf, hinged chests, lantern shafts and synthesized combat and pickup cues. That earlier package contained eight looks and sixteen clips.
 
 Architecture, guild notices, stall signs, foliage, ground wear, embroidery, the cloudy sky, fog, the lantern and sentry breath were generated in project code with Codex. No external audio, fonts, character scans or music were added in this pass. The older cast remains available with the legacyRig query switch. Comparison screenshots are development evidence and excluded from the game build.
