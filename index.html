@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Tower · Pilgrim Road</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#14171b;color:#faf3dc;overflow:hidden;font:16px Georgia,serif}
+canvas{display:block}
+#menu{position:fixed;inset:0;display:flex;align-items:center;cursor:pointer;background:linear-gradient(90deg,#090c10eb,rgba(9,12,16,.73) 24%,transparent 69%),linear-gradient(0deg,#05060655,transparent 30%);padding-left:7vw}
+#menu[hidden]{display:none}
+section{width:min(435px,90vw)}
+small,#zone,#hint,button{font:600 11px/1.5 'Segoe UI',sans-serif;letter-spacing:.26em;text-transform:uppercase}
+small{color:#ddbc82;display:flex;align-items:center;gap:16px}
+small:before{content:'';width:38px;height:1px;background:currentColor}
+h1{font-weight:normal;font-size:clamp(38px,5.1vw,89px);letter-spacing:.04em;margin:12px 0 20px;white-space:nowrap;font-variant:small-caps}
+p{line-height:1.55;max-width:300px;color:#e2dfd7;margin-bottom:32px;text-shadow:0 1px 3px black}
+button{background:#ddbf89;color:#211b13;border:1px solid #f8dbaa;padding:15px 23px;cursor:pointer;letter-spacing:.18em}
+button:hover,button:focus{background:#ffe4ac}
+dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;font:14px 'Segoe UI',sans-serif;margin-top:32px;text-shadow:0 1px 3px black}
+dt{color:#ead2a4}dd{margin:0}
+#zone,#hint{position:fixed;pointer-events:none;opacity:0;text-shadow:0 1px 4px black,0 1px 7px black;bottom:5%;transition:opacity .4s}
+#zone{left:4%;border-left:2px solid #ecc484;padding-left:12px}
+#hint{right:4%}
+.playing #zone,.playing #hint.show{opacity:1}
+@media(max-height:540px){dl{gap:3px 10px;margin-top:14px}p{display:none}h1{margin:5px 0}}
+#menu{overflow:auto;cursor:auto}
+section{margin-block:auto;padding-block:20px}
+label{display:flex;align-items:center;gap:13px;margin:18px 0 0;color:#ead2a4;font:14px 'Segoe UI',sans-serif}
+input{accent-color:#ddbf89;width:132px;cursor:pointer}
+output{font-variant-numeric:tabular-nums;color:white}
+#loading{inset:0;position:fixed;background:radial-gradient(ellipse at center,#202122,#090b10);text-align:center;display:grid;align-content:center;justify-items:center;gap:14px;z-index:5}
+#loading[hidden],#hud[hidden],body:not(.playing) #hud{display:none}
+#loading small:before{display:none}
+#loading b{font:normal 36px Georgia;letter-spacing:.04em}
+#loading span{color:#ccc3ae}
+#loading i{width:20px;height:20px;border:1px solid #ddbf89;transform:rotate(45deg);margin-bottom:16px;animation:pulse 1s alternate infinite}
+@keyframes pulse{to{opacity:.25;transform:rotate(135deg)}}
+#hud{position:fixed;left:4%;top:5%;font:600 12px 'Segoe UI',sans-serif;text-shadow:0 1px 4px black;letter-spacing:.13em;color:#f3d697}
+#enemy{position:fixed;top:5%;left:50%;transform:translateX(-50%);text-align:center;color:#ffd6a3}
+#blood{inset:0;position:fixed;pointer-events:none;box-shadow:inset 0 0 12vw #b22711;opacity:0}
+#hint{max-width:59%;text-align:right}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,#120e163f)}
+#menu{z-index:2;background:linear-gradient(90deg,#080e12f5,#0a1117da 23%,#10111766 43%,transparent 67%),linear-gradient(0deg,#090d12ad,transparent 25%)}
+section{width:min(420px,86vw)}
+#crest{display:block;width:78px;height:94px;color:#edc484;margin-bottom:25px}
+h1{font-size:clamp(42px,5.4vw,98px);letter-spacing:.023em;line-height:1.08;text-shadow:0 3px 22px #090d12;margin:12px 0}
+p{font-size:18px;max-width:310px;color:#ece0c8;font-style:italic;margin:18px 0 32px}
+button{background:linear-gradient(100deg,#e3bd7e,#f5deaf);outline:1px solid #c6a364b0;outline-offset:4px;min-width:235px;margin-left:5px}
+details{margin-top:32px;max-width:330px}
+summary{cursor:pointer;font:600 12px 'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.18em;color:#ebd5ad}
+dl{margin-top:17px}
+#zone{border:0;padding:0;letter-spacing:.28em;color:#fff0d2}
+#zone:before{display:inline-block;content:'';width:8px;height:8px;transform:rotate(45deg);border:1px solid #ffdb99;outline:1px solid #ffdb9999;outline-offset:3px;margin-right:18px;background:#d6ad68}
+#hud{color:#ffe2a5;text-shadow:0 2px 6px #000,0 0 15px #000}
+#health,#enemy:not(:empty){padding:9px 16px 11px;background:linear-gradient(90deg,transparent,#0b1019bd 17%,#0b1019bd 83%,transparent);border-image:linear-gradient(90deg,transparent,#ecbe75,transparent) 1;border-bottom:1px solid}
+#enemy.danger{color:#fff3be;background:linear-gradient(90deg,transparent,#8e2e12 30%,#8e2e12 70%,transparent)}
+#note{position:fixed;bottom:4%;right:4%;color:#fff2cf;font:600 10px 'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.25em}
+@media(max-height:710px){#crest,#note{display:none}details[open] dl{font-size:12px}section:has(details[open]) p{display:none}}
+</style>
+  <script type="module" crossorigin src="./assets/index-D3DECFAz.js"></script>
+</head>
+<body>
+<div id="zone"></div><div id="hint"></div>
+<div id="blood"></div><div id="hud" hidden><div id="health"></div><div id="enemy"></div></div>
+<div id="loading" hidden><i></i><small></small><b></b><span></span></div>
+<div id="menu">
+<section>
+<svg id="crest" viewBox="-50 -60 100 120" fill="none" stroke="currentColor" aria-hidden="true">
+<circle r="39"/><circle r="44" stroke-dasharray="1 4"/><circle r="32"/>
+<path d="M0-59V59M0-37L24 0 0 37-24 0Z M-48 0H-29 M29 0H48" stroke-width="2"/>
+<path fill="currentColor" d="M0-11L7 0 0 11-7 0Z"/></svg>
+<small>The Pilgrim Road</small>
+<h1>The Tower</h1>
+<p>The market closes at dusk. Beyond the memorial, the lamps burn all night.</p>
+<button id="start">Begin journey &nbsp; →</button>
+<details><summary>Controls &amp; settings</summary>
+<label>Mouse sensitivity <input id="sensitivity" type="range" min="10" max="250" step="5" value="100"><output id="amount"></output></label>
+<dl>
+<dt>W A S D</dt><dd>Walk &nbsp; · &nbsp; Shift to sprint</dd>
+<dt>Mouse</dt><dd>Look &nbsp; · &nbsp; V to swap shoulder</dd>
+<dt>Space</dt><dd>Jump &nbsp; · &nbsp; Dodge in air to dash</dd>
+<dt>Left click / F</dt><dd>Sword strike on Floor 1</dd>
+<dt>C / Right click</dt><dd>Directional dodge</dd>
+<dt>L</dt><dd>Raise or lower lantern</dd>
+<dt>M</dt><dd>Toggle sound</dd>
+<dt>R / Esc</dt><dd>Return to gardens / Pause</dd>
+</dl></details><aside id="note">Playtest &nbsp; ◇ &nbsp; Lantern Court</aside>
+</section></div>
+</body></html>
