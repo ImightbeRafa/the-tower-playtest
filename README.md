@@ -1,39 +1,44 @@
-# The Tower — Afterlight
+# The Tower — Foundry
 
-[Play in a desktop browser](https://the-tower-lantern-court.tangycup32768.chatgpt.site)
+[Play Foundry](https://the-tower-lantern-court.tangycup32768.chatgpt.site)
 
-Visit Alden by the gate to accept contracts with E and 1–3. Return with proof to claim your crowns. The seal reward expands your satchel. Face violet bell-casters and parry their orbs with X to send them back.
+Use a desktop browser with hardware acceleration. Choose a saved character or name a new traveler, pick a face, hair, tunic and starter weapon, then click Begin journey to enable mouse look and sound. If pointer lock is denied, hold the left button to look and use F for attacks.
 
-Read the guild notice beside Alden. It hints at a treasury behind a timed grate on the right side of the entry hall. Interact with the three bells using E.
-
-Press T, choose a discipline with 1–3 and press Enter to learn it. Press T again to resume. A first kill and chest give your second point. XP survives defeat, as do learned skills. Each discipline has three ranks.
-
-Twenty-seven keepers guard the first seal. Step into a cut while moving, steer out of a dodge into a sprint, or face the sentry and tap X just before impact. Hit the same keeper within 0.95 seconds for two extra damage.
-
-The Blender player wears a layered saffron cloak, a split coat and a broken brass survey dial. Use F6 in town to preview the animated model. Six townspeople and three bell keepers have their own designs. Try the lantern in the entry hall and compare the silhouette of the first sentry with the warden below.
-
-Look for pale blue silverleaf at the edge of the herb beds. Follow the lamps past the guild, cross the bronze gate and face the first sentry. Its chest is on the right. Take the stairs down, past the sunken hall, to find the warden and the first seal. Explore either wing for extra treasure.
+Follow the birds and the road past the floating water and the memorials. Walk up to the bronze gate. Floor 1 loads directly into its own scene. To go back, turn around and walk up to the door behind you. Each visit starts a fresh encounter.
 
 | Input | Action |
 | --- | --- |
-| WASD, Shift, Space | Move, sprint, jump |
-| Mouse, V | Look, swap shoulder. Drag to look if pointer lock is blocked. |
-| E | Gather, talk, read or open a chest |
-| F or left click | Hold to chain attacks |
-| X | Timed parry, then F or Q to counter |
-| 1 / 2 / 3 | Trade with E first. Nell stores and sells leaves, Osric trades brass and upgrades your flask, Edda supplies wards and tonics. |
-| T / U | Open disciplines / improve the selected skill |
-| 1 / 2 / 3 in combat | Cast learned skills with independent cooldowns. Timed defenses reduce all timers by a second. Every third restores one vitality. |
-| G / J | Use equipped skill / drink a tonic to absorb a hit |
-| Z | Toggle automatic light strikes at nearby enemies in front |
-| Q | Heavy overhead cut to stagger a warden |
-| C or right click | Dodge, or dash once in midair. Evade just before impact to empower the next hit. |
-| H | Consume a leaf for two vitality, three with the flask |
-| L | Raise or lower your lantern |
-| R | Return with your haul away from enemies, or reset to the gardens in town |
-| B | Buy a leaf in town for four stored crowns |
-| M, Esc | Toggle sound, pause for settings |
+| WASD, mouse | Move and look |
+| Shift, Alt, Space | Sprint, slow walk, jump. Attacking breaks sprint. |
+| C or right click | Dodge in the movement direction |
+| A or D + Space + dodge | Side leap. One air dodge per jump. |
+| Left click or F | Attack on Floor 1. Hold to repeat. A branch at rank 3 chains three strikes. |
+| X | Face the blow and parry, then strike the same keeper with F or Q |
+| Q | Heavy attack with the equipped weapon |
+| E | Gather food or silverleaf, kick a chest open, take a drop, talk or read |
+| 1 / 2 / 3 | Choose the numbered offer while trading with E. Nell stores, returns and sells leaves. Osric buys and sells brass and upgrades the flask. Edda forges and reinforces wards and sells tonics. |
+| 1 / 2 / 3 / 4 on the floor | Switch to a carried bow, pendant, spear or sword, respectively |
+| T | Pause to train. Choose with 1–4, Enter or U to invest a token. Press T to resume. |
+| I | Pack, worn gear, town storage and nearby shops. Q/E change tabs, arrows select, Enter uses, R stores, V sells, D drops. |
+| K | Cycle the direction indicator for missing packs |
+| G / J | Use the equipped skill / drink an iron tonic to absorb one hit |
+| Z | Toggle automatic light strikes at nearby targets in front. Hold F for manual chains. |
+| H / B | Use a leaf to heal up to two hearts on the floor / buy one in town for four crowns |
+| F6 / F8 | Cycle animation previews in town / save a local camera trace |
+| L, V | Toggle lantern, swap shoulder |
+| M, Esc | Toggle sound, pause and adjust sensitivity |
+| R | Leave the floor for town, or reset to gardens if outside |
 
-Defeat costs your satchel. Banked crowns, seals, recovered brass and stored leaves persist with browser storage. A ward protects against one hit and leaves storage on descent. Use F6 in town to preview animations and F8 to save a local camera trace.
+Mouse sensitivity is saved in the browser when storage is available. The new 100% is about 46% of the previous speed.
 
-Source revision dd69424. The link tracks the latest build. To reproduce this branch, serve this folder over HTTP in a WebGL2 browser. [Asset credits](assets.md) and [Three.js license](THREE-LICENSE.txt).
+## Disciplines
+
+Earn XP from kills and chests. The first keeper and chest give level two. Each level from 2 to 17 grants a token. Each weapon starts at rank one. Spend four tokens in a branch for its active skill, three-hit combo, extra damage and aerial attack, in that order. To use a skill equip the matching weapon and press G. No class lock. The four skills are Farshot, Bellfire, Veilstep and Sundering Cut.
+
+## Packing for the descent
+
+Each character has an eight-slot pack, four equipment slots and 24 storage spaces in town. The starter always returns. Apples and eggs heal and briefly increase pace. Visit Nell for food, Osric for armor and Edda for weapons. Common and uncommon items can drop on Floor 1. Press E again after opening a chest to take its equipment.
+
+On defeat, follow the compass to recover your pack. Die again before retrieving it and a marked keeper or a chest takes the earlier pack. Defeat that keeper or open that chest to reclaim it. K changes targets. XP and training persist. Extract with R when safe. Reloading mid-run can lose new drops. Look by the entrance for the last checkpoint loadout. Saves are local to this browser and origin. Older Afterlight progress is copied once into a separate slot on the same origin. Switch between characters from the town pause menu.
+
+Source revision aab1197. The link tracks the latest build. To reproduce this branch, serve this folder over HTTP in a WebGL2 browser. [Asset credits](assets.md) and [Three.js license](THREE-LICENSE.txt).

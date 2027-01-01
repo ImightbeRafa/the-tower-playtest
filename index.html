@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Tower · Afterlight</title>
+<title>The Tower · Foundry</title>
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
@@ -49,7 +49,7 @@ section{width:min(420px,86vw)}
 #crest{display:block;width:78px;height:94px;color:#edc484;margin-bottom:25px}
 h1{font-size:clamp(42px,5.4vw,98px);letter-spacing:.023em;line-height:1.08;text-shadow:0 3px 22px #090d12;margin:12px 0}
 p{font-size:18px;max-width:310px;color:#ece0c8;font-style:italic;margin:18px 0 32px}
-button{background:linear-gradient(100deg,#e3bd7e,#f5deaf);outline:1px solid #c6a364b0;outline-offset:4px;min-width:235px;margin-left:5px}
+#start{background:linear-gradient(100deg,#e3bd7e,#f5deaf);outline:1px solid #c6a364b0;outline-offset:4px;min-width:235px;margin-left:5px}
 details{margin-top:32px;max-width:330px}
 summary{cursor:pointer;font:600 12px 'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.18em;color:#ebd5ad}
 dl{margin-top:17px}
@@ -90,11 +90,34 @@ body:not(.playing) #pack{display:none}
 #hint{max-width:50%}
 @media(max-width:850px){#enemy{top:21%}#zone{max-width:38%}#pack,#hud{font-size:10px}}
 </style>
-  <script type="module" crossorigin src="./assets/index-CdfKkTtJ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BvSMn05J.css">
+  <script type="module" crossorigin src="./assets/index-BvdPsSzq.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-qoHW0DhN.css">
 </head>
 <body>
 <div id="boot"><i></i><span>Opening the gate</span></div>
+<div id="creator" hidden>
+  <div id="portrait"><div id="modelLabel"></div><nav>
+    <button id="leftTurn" aria-label="Turn left">‹</button>
+    <button id="inspect">Inspect face</button>
+    <button id="rightTurn" aria-label="Turn right">›</button>
+  </nav></div>
+  <section>
+    <small>The Tower &nbsp; / &nbsp; Guild register</small>
+    <h1 id="creatorTitle">Create character</h1>
+    <div id="roster"></div>
+    <form>
+      <label for="newName">Name</label><input id="newName" required maxlength="22" autocomplete="off" placeholder="Your name">
+      <div id="choices"></div>
+      <button type="submit" id="create">Create character →</button>
+      <button type="button" id="backFiles" hidden>Back</button>
+    </form>
+    <button id="continueFile" hidden>Continue →</button>
+    <button id="newFile" hidden>New character</button>
+    <div id="fileMessage" role="status"></div>
+    <div class="registerNote">Saved in this browser on this device</div>
+  </section>
+</div>
+<div id="kit" role="dialog" aria-label="Equipment and inventory" hidden></div>
 <div id="gather" hidden><kbd>E</kbd><span></span></div>
 <div id="pack"><div><span></span><svg viewBox="0 0 24 24"><path d="M5 19Q2 6 21 3Q20 19 5 19ZM2 22L16 9M10 14V9M10 14H15"/></svg></div>
 <div><b></b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="7"/><path d="M12 7l3 5-3 5-3-5z"/></svg></div><u></u><em></em></div>
@@ -106,11 +129,11 @@ body:not(.playing) #pack{display:none}
 <div id="experience"><div id="belt" hidden></div><strong></strong><i></i><span></span></div>
 <div id="disciplines" role="dialog" aria-label="Combat disciplines" hidden>
 <header></header><h2>Combat disciplines</h2>
-<article></article><div class="rule">Cast with 1 – 3. Parries and perfect dodges shorten all cooldowns by 1s. Every third restores 1 vitality.</div><output aria-live="polite"></output>
-<footer>1 – 3 &nbsp; Select &nbsp; / &nbsp; Enter &nbsp; Equip &nbsp; / &nbsp; U &nbsp; Improve &nbsp; / &nbsp; T &nbsp; Return</footer>
+<article></article><div class="rule">G casts your weapon skill. Parries and perfect dodges shorten all cooldowns by 1s. Every third restores 1 vitality.</div><output aria-live="polite"></output>
+<footer>1 – 4 &nbsp; Select &nbsp; / &nbsp; Enter &nbsp; Spend token &nbsp; / &nbsp; T &nbsp; Return</footer>
 <aside></aside></div>
 <div id="zone"></div><div id="hint"></div>
-<div id="blood"></div><div id="hud" hidden><div id="health"></div><div id="embers"></div><div id="action"></div><div id="enemy"></div></div>
+<div id="blood"></div><div id="hud" hidden><div id="health"></div><div id="embers"></div><div id="action"></div><div id="bearing" hidden></div><div id="enemy"></div></div>
 <div id="loading" hidden><i></i><small></small><b></b><span></span></div>
 <div id="menu">
 <section>
@@ -120,28 +143,30 @@ body:not(.playing) #pack{display:none}
 <path fill="currentColor" d="M0-11L7 0 0 11-7 0Z"/></svg>
 <small>The Pilgrim Road</small>
 <h1>The Tower</h1>
-<p>Learn a skill with T. Find Alden on the left before the gate to take a guild contract.</p>
+<p>Open your pack with I. Follow the road to the market and speak to Alden before you descend.</p>
 <button id="start">Begin journey &nbsp; →</button>
-<details><summary>Controls &amp; settings</summary>
+<button id="switchFile" hidden>Switch character</button><details><summary>Controls &amp; settings</summary>
 <label>Mouse sensitivity <input id="sensitivity" type="range" min="10" max="250" step="5" value="100"><output id="amount"></output></label>
 <dl>
-<dt>W A S D</dt><dd>Walk &nbsp; · &nbsp; Shift to sprint</dd>
+<dt>W A S D</dt><dd>Move · Alt for a slow walk · Shift to sprint</dd>
 <dt>Mouse</dt><dd>Look &nbsp; · &nbsp; V to swap shoulder</dd>
 <dt>Space</dt><dd>Jump &nbsp; · &nbsp; Dodge in air to dash</dd>
-<dt>Left click / F</dt><dd>Hold to chain sword cuts · Z toggles auto-strike</dd>
+<dt>Left click / F</dt><dd>Hold to attack · Z toggles auto-strike</dd>
+<dt>I</dt><dd>Inventory, equipment, town storage and vendor stock</dd>
 <dt>T / G</dt><dd>Train / Repeat equipped skill</dd>
-<dt>1 – 3</dt><dd>Cast learned skills on the floor · Choose offers in town</dd>
+<dt>1 – 4</dt><dd>Switch weapons on the floor · Choose offers in town</dd>
 <dt>J</dt><dd>Drink an iron tonic</dd>
 <dt>X</dt><dd>Parry a blade or reflect an orb · F or Q to counter</dd>
 <dt>Q</dt><dd>Heavy cut · Stagger a keeper</dd>
 <dt>C / Right click</dt><dd>Dodge just before impact for bonus damage</dd>
 <dt>E</dt><dd>Gather, trade, read, ring or open · 1 – 3 in shops</dd>
+<dt>K</dt><dd>Cycle lost packs</dd>
 <dt>H / B</dt><dd>Heal on Floor 1 / Buy silverleaf in town</dd>
 <dt>F6</dt><dd>Preview next animation in town</dd>
 <dt>L</dt><dd>Raise or lower lantern</dd>
 <dt>M</dt><dd>Toggle sound</dd>
 <dt>F8</dt><dd>Save last 5 seconds of camera data locally</dd>
 <dt>R / Esc</dt><dd>Return with loot when safe / Pause</dd>
-</dl></details><aside id="note">Playtest &nbsp; ◇ &nbsp; Afterlight</aside>
+</dl></details><aside id="note">Playtest &nbsp; ◇ &nbsp; Foundry</aside>
 </section></div>
 </body></html>

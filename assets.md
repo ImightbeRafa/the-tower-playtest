@@ -36,3 +36,5 @@ Broken Halo rebuilds the surveyor, townspeople and bell keepers with original pr
 The earlier Iron Vigil playtest added original walk, sprint, backhand and heavy cut animation, traveler equipment, silverleaf, hinged chests, lantern shafts and synthesized combat and pickup cues. That earlier package contained eight looks and sixteen clips.
 
 Architecture, guild notices, stall signs, foliage, ground wear, embroidery, the cloudy sky, fog, the lantern and sentry breath were generated in project code with Codex. No external audio, fonts, character scans or music were added in this pass. The older cast remains available with the legacyRig query switch. Comparison screenshots are development evidence and excluded from the game build.
+
+Foundry adds project-authored weapon and apparel variants, jump and kick poses, a character viewer, bronze heron fountains, ruined cistern masks, garden hens, inventory icons and procedural weapon, creature and fountain sounds. No third-party music or new external assets were used.
