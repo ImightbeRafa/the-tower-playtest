@@ -1,13 +1,9 @@
-# The Tower — Lantern Court
+# The Tower — Steady Orbit
 
-[Play in a desktop browser](https://the-tower-lantern-court.tangycup32768.chatgpt.site)
+[Play the current build in a desktop browser](https://the-tower-lantern-court.tangycup32768.chatgpt.site)
 
-Walk from the herb gardens through the market and enter the gate. Raise the lantern on Floor 1. Press Escape for controls and mouse sensitivity.
+This playtest targets intermittent wrong-way kicks during fast turns. Try a sideways swipe in the herb gardens, stop abruptly, then try a deliberate reversal. Repeat while sprinting and near the columns.
 
-## Playtest focus
+If a kick returns, press F8 to save the last five seconds of camera data locally. The CSV contains frame timing, input mode, gain, angles, camera distance and relative mouse motion during play. It is never uploaded automatically.
 
-- Sprint forward and sweep the mouse quickly in both directions, then reverse. Check for sudden spins, especially near a wall.
-- Check whether the path is easy to follow from the garden to the first stairwell.
-- If something glitches, record the area, browser, sensitivity, keys held and a short clip if available.
-
-This branch contains the compiled browser build from revision 581e571. To run locally, serve this folder with a static HTTP server and open it in a WebGL2 browser. Three.js attribution is in THREE-LICENSE.txt.
+Compiled build from 282edcb. Serve the folder with a static HTTP server to play locally. See THREE-LICENSE.txt for Three.js attribution.
