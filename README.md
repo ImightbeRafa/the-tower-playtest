@@ -1,8 +1,8 @@
-# The Tower — Foundry
+# The Tower — Sunspire
 
-[Play Foundry](https://the-tower-lantern-court.tangycup32768.chatgpt.site)
+[Play Sunspire](https://the-tower-lantern-court.tangycup32768.chatgpt.site)
 
-Use a desktop browser with hardware acceleration. Choose a saved character or name a new traveler, pick a face, hair, tunic and starter weapon, then click Begin journey to enable mouse look and sound. If pointer lock is denied, hold the left button to look and use F for attacks.
+Use a desktop browser with hardware acceleration. Choose a saved character or name a new traveler, pick a face, hair, tunic and starter weapon, then click Begin journey to enable mouse look and sound. Tab opens your pack and releases the mouse. Hover over any item to see changes in damage, speed, reach and vitality. Press Tab to resume. If pointer lock is denied, click to retry, or drag to look and use F for attacks.
 
 Follow the birds and the road past the floating water and the memorials. Walk up to the bronze gate. Floor 1 loads directly into its own scene. To go back, turn around and walk up to the door behind you. Each visit starts a fresh encounter.
 
@@ -19,7 +19,8 @@ Follow the birds and the road past the floating water and the memorials. Walk up
 | 1 / 2 / 3 | Choose the numbered offer while trading with E. Nell stores, returns and sells leaves. Osric buys and sells brass and upgrades the flask. Edda forges and reinforces wards and sells tonics. |
 | 1 / 2 / 3 / 4 on the floor | Switch to a carried bow, pendant, spear or sword, respectively |
 | T | Pause to train. Choose with 1–4, Enter or U to invest a token. Press T to resume. |
-| I | Pack, worn gear, town storage and nearby shops. Q/E change tabs, arrows select, Enter uses, R stores, V sells, D drops. |
+| P | Field guide, seven lessons, your build, trading and enemy tactics |
+| Tab or I | Pack, worn gear, town storage and nearby shops. Q/E change tabs, arrows select, Enter uses, R stores, V sells, D drops. |
 | K | Cycle the direction indicator for missing packs |
 | G / J | Use the equipped skill / drink an iron tonic to absorb one hit |
 | Z | Toggle automatic light strikes at nearby targets in front. Hold F for manual chains. |
@@ -41,4 +42,6 @@ Each character has an eight-slot pack, four equipment slots and 24 storage space
 
 On defeat, follow the compass to recover your pack. Die again before retrieving it and a marked keeper or a chest takes the earlier pack. Defeat that keeper or open that chest to reclaim it. K changes targets. XP and training persist. Extract with R when safe. Reloading mid-run can lose new drops. Look by the entrance for the last checkpoint loadout. Saves are local to this browser and origin. Older Afterlight progress is copied once into a separate slot on the same origin. Switch between characters from the town pause menu.
 
-Source revision aab1197. The link tracks the latest build. To reproduce this branch, serve this folder over HTTP in a WebGL2 browser. [Asset credits](assets.md) and [Three.js license](THREE-LICENSE.txt).
+Choose Fine detail under Controls & settings for sharper edges, Balanced for the default, or Light to reduce the graphics load. Press P for the field guide and enemy tactics.
+
+Source revision 3229973. The link tracks the latest build. To reproduce this branch, serve this folder over HTTP in a WebGL2 browser. [Asset credits](assets.md) and [Three.js license](THREE-LICENSE.txt).

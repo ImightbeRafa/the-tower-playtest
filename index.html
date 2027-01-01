@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Tower · Foundry</title>
+<title>The Tower · Sunspire</title>
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
@@ -90,8 +90,8 @@ body:not(.playing) #pack{display:none}
 #hint{max-width:50%}
 @media(max-width:850px){#enemy{top:21%}#zone{max-width:38%}#pack,#hud{font-size:10px}}
 </style>
-  <script type="module" crossorigin src="./assets/index-BvdPsSzq.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-qoHW0DhN.css">
+  <script type="module" crossorigin src="./assets/index-BF_P_xxv.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-3X4Z-j0F.css">
 </head>
 <body>
 <div id="boot"><i></i><span>Opening the gate</span></div>
@@ -117,6 +117,8 @@ body:not(.playing) #pack{display:none}
     <div class="registerNote">Saved in this browser on this device</div>
   </section>
 </div>
+<div id="guide" role="dialog" aria-label="Field guide" hidden></div>
+<button id="retry" hidden>Click to capture mouse &nbsp; · &nbsp; or drag to look</button>
 <div id="kit" role="dialog" aria-label="Equipment and inventory" hidden></div>
 <div id="gather" hidden><kbd>E</kbd><span></span></div>
 <div id="pack"><div><span></span><svg viewBox="0 0 24 24"><path d="M5 19Q2 6 21 3Q20 19 5 19ZM2 22L16 9M10 14V9M10 14H15"/></svg></div>
@@ -130,7 +132,7 @@ body:not(.playing) #pack{display:none}
 <div id="disciplines" role="dialog" aria-label="Combat disciplines" hidden>
 <header></header><h2>Combat disciplines</h2>
 <article></article><div class="rule">G casts your weapon skill. Parries and perfect dodges shorten all cooldowns by 1s. Every third restores 1 vitality.</div><output aria-live="polite"></output>
-<footer>1 – 4 &nbsp; Select &nbsp; / &nbsp; Enter &nbsp; Spend token &nbsp; / &nbsp; T &nbsp; Return</footer>
+<footer>1 – 4 &nbsp; Select &nbsp; / &nbsp; <button id="invest">Enter · Spend token</button> <button id="closeSkills">T · Return</button></footer>
 <aside></aside></div>
 <div id="zone"></div><div id="hint"></div>
 <div id="blood"></div><div id="hud" hidden><div id="health"></div><div id="embers"></div><div id="action"></div><div id="bearing" hidden></div><div id="enemy"></div></div>
@@ -143,16 +145,18 @@ body:not(.playing) #pack{display:none}
 <path fill="currentColor" d="M0-11L7 0 0 11-7 0Z"/></svg>
 <small>The Pilgrim Road</small>
 <h1>The Tower</h1>
-<p>Open your pack with I. Follow the road to the market and speak to Alden before you descend.</p>
+<p>Follow the road to the tower. Press P for your field guide or Tab to inspect your gear.</p>
 <button id="start">Begin journey &nbsp; →</button>
 <button id="switchFile" hidden>Switch character</button><details><summary>Controls &amp; settings</summary>
 <label>Mouse sensitivity <input id="sensitivity" type="range" min="10" max="250" step="5" value="100"><output id="amount"></output></label>
+<label>Render quality <select id="quality"><option value="light">Light</option><option value="balanced" selected>Balanced</option><option value="fine">Fine detail</option></select></label>
 <dl>
 <dt>W A S D</dt><dd>Move · Alt for a slow walk · Shift to sprint</dd>
 <dt>Mouse</dt><dd>Look &nbsp; · &nbsp; V to swap shoulder</dd>
 <dt>Space</dt><dd>Jump &nbsp; · &nbsp; Dodge in air to dash</dd>
 <dt>Left click / F</dt><dd>Hold to attack · Z toggles auto-strike</dd>
-<dt>I</dt><dd>Inventory, equipment, town storage and vendor stock</dd>
+<dt>P</dt><dd>Field guide, first descent checklist and build advice</dd>
+<dt>Tab / I</dt><dd>Inventory, equipment, town storage and vendor stock</dd>
 <dt>T / G</dt><dd>Train / Repeat equipped skill</dd>
 <dt>1 – 4</dt><dd>Switch weapons on the floor · Choose offers in town</dd>
 <dt>J</dt><dd>Drink an iron tonic</dd>
@@ -167,6 +171,6 @@ body:not(.playing) #pack{display:none}
 <dt>M</dt><dd>Toggle sound</dd>
 <dt>F8</dt><dd>Save last 5 seconds of camera data locally</dd>
 <dt>R / Esc</dt><dd>Return with loot when safe / Pause</dd>
-</dl></details><aside id="note">Playtest &nbsp; ◇ &nbsp; Foundry</aside>
+</dl></details><aside id="note">Playtest &nbsp; ◇ &nbsp; Sunspire</aside>
 </section></div>
 </body></html>
