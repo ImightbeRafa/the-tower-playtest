@@ -1,9 +1,23 @@
-# The Tower — Ashen Veil
+# The Tower — Iron Vigil
 
-[Play the browser build](https://the-tower-lantern-court.tangycup32768.chatgpt.site)
+[Play in a desktop browser](https://the-tower-lantern-court.tangycup32768.chatgpt.site)
 
-Follow the mossy road through the stalls. The Adventurers’ Guild is on the left before the gate. Press **E** near residents or the noticeboard. Notices are placeholders. The first floor starts with the lantern raised. Press **L** to see what changes in the hall.
+Look for pale blue silverleaf at the edge of the herb beds. Follow the lamps past the guild, cross the bronze gate and face the first sentry. Its chest is on the right. Take the stairs down, past the sunken hall, to find the warden and the first seal. Explore either wing for extra treasure.
 
-Use **F6** in town to cycle through the movement and combat clips, ending at live control. **Esc** opens settings. **F8** saves a local camera trace for troubleshooting. The game never sends the trace automatically.
+| Input | Action |
+| --- | --- |
+| WASD, Shift, Space | Move, sprint, jump |
+| Mouse, V | Look, swap shoulder. Drag to look if pointer lock is blocked. |
+| E | Gather, talk, read or open a chest |
+| F or left click | Chain up to three attacks |
+| Q | Heavy overhead cut to stagger a warden |
+| C or right click | Dodge, or dash once in midair. Evade just before impact to empower the next hit. |
+| H | Consume a leaf for up to two vitality |
+| L | Raise or lower your lantern |
+| R | Return with your haul away from enemies, or reset to the gardens in town |
+| B | Buy a leaf in town for four stored crowns |
+| M, Esc | Toggle sound, pause for settings |
 
-Source revision 8bb2e3e. The link above tracks the latest playtest. To reproduce this version locally, serve the checked-out folder over HTTP in a WebGL2 browser. See [asset credits](assets.md) and [Three.js license](THREE-LICENSE.txt).
+Defeat costs your satchel. Only returned crowns and seals persist across reloads in this browser, when storage is enabled. The guild board is read-only. Use F6 in town to preview animations and F8 to save a local camera trace.
+
+Source revision 5fc6d12. The link tracks the latest build. To reproduce this branch, serve this folder over HTTP in a WebGL2 browser. [Asset credits](assets.md) and [Three.js license](THREE-LICENSE.txt).

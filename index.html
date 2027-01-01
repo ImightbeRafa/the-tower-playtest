@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Tower · Pilgrim Road</title>
+<title>The Tower · Iron Vigil</title>
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
@@ -60,8 +60,8 @@ dl{margin-top:17px}
 #enemy.danger{color:#fff3be;background:linear-gradient(90deg,transparent,#8e2e12 30%,#8e2e12 70%,transparent)}
 #note{position:fixed;bottom:4%;right:4%;color:#fff2cf;font:600 10px 'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.25em}
 @media(max-height:710px){#crest,#note{display:none}details[open] dl{font-size:12px}section:has(details[open]) p{display:none}}
-#interact,#talk{position:fixed;left:50%;transform:translateX(-50%);z-index:1;color:#f3e8ce;text-align:center;pointer-events:none}
-#interact{bottom:13%;background:linear-gradient(90deg,transparent,#090d10da 15%,#090d10da 85%,transparent);padding:15px 50px;font-size:18px}
+#gather,#interact,#talk{position:fixed;left:50%;transform:translateX(-50%);z-index:1;color:#f3e8ce;text-align:center;pointer-events:none}
+#gather,#interact{bottom:13%;background:linear-gradient(90deg,transparent,#090d10da 15%,#090d10da 85%,transparent);padding:15px 50px;font-size:18px}
 kbd{border:1px solid #bba475;box-shadow:0 0 0 2px #191717;padding:3px 7px;margin-right:10px;color:#f2d199;font:600 13px Georgia}
 #talk{bottom:10%;padding:23px 36px;width:min(510px,86vw);background:linear-gradient(105deg,#101717f5,#211d19f5);border:1px solid #786340;outline:1px solid #c4a67970;outline-offset:-6px;box-shadow:0 10px 52px #0008}
 #talk small{justify-content:center}
@@ -72,17 +72,34 @@ kbd{border:1px solid #bba475;box-shadow:0 0 0 2px #191717;padding:3px 7px;margin
 #talk li{border-top:1px solid #baa47550;padding:9px;font-size:17px}
 #talk li:before{content:'◇';color:#e1bd7a;margin-right:12px}
 #talk footer{color:#d1b889;font:13px 'Segoe UI',sans-serif}
+#pack,#action{position:fixed;pointer-events:none;text-transform:uppercase;letter-spacing:.15em;font:600 11px/2 'Segoe UI',sans-serif;color:#ffe8ba;text-shadow:0 1px 4px black,0 0 10px black}
+#pack{top:5%;right:3%;text-align:right;padding:7px 16px 9px 35px;background:linear-gradient(90deg,transparent,#101316ce);border-right:1px solid #b69254}
+#pack svg{vertical-align:middle;margin-left:9px;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6}
+#pack b{font-weight:600}
+#pack div:first-child{color:#cbffe7}
+#pack em{font:500 11px 'Segoe UI',sans-serif;letter-spacing:.11em;color:#eee1c9}
+#action{text-align:center;position:static;color:#bdf9ed;margin-top:5px}
+body:not(.playing) #pack{display:none}
+#enemy{white-space:nowrap}
+#enemy.danger:after{content:'';position:absolute;left:0;bottom:0;background:#fff4ad;box-shadow:0 0 8px #ff7132;height:3px;width:var(--wind)}
+#hud,#pack,#zone,#hint{z-index:1;pointer-events:none}
+#zone,#hint{font-size:clamp(9px,.86vw,12px);letter-spacing:.16em}
+#hint{max-width:50%}
+@media(max-width:850px){#enemy{top:21%}#zone{max-width:38%}#pack,#hud{font-size:10px}}
 </style>
-  <script type="module" crossorigin src="./assets/index-Cf6W6bQ0.js"></script>
+  <script type="module" crossorigin src="./assets/index-D8aHRo1A.js"></script>
 </head>
 <body>
 <div id="boot"><i></i><span>Opening the gate</span></div>
+<div id="gather" hidden><kbd>E</kbd><span></span></div>
+<div id="pack"><div><span></span><svg viewBox="0 0 24 24"><path d="M5 19Q2 6 21 3Q20 19 5 19ZM2 22L16 9M10 14V9M10 14H15"/></svg></div>
+<div><b></b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="7"/><path d="M12 7l3 5-3 5-3-5z"/></svg></div><em></em></div>
 <div id="interact" hidden><kbd>E</kbd><span></span></div>
 <aside id="talk" hidden aria-live="polite"><small></small><h2></h2><p></p>
 <ul><li>Herb bundles for the infirmary</li><li>A missing lamp at the threshold</li><li>Survey the western cloister</li></ul>
 <footer><kbd>E</kbd> Close</footer></aside>
 <div id="zone"></div><div id="hint"></div>
-<div id="blood"></div><div id="hud" hidden><div id="health"></div><div id="enemy"></div></div>
+<div id="blood"></div><div id="hud" hidden><div id="health"></div><div id="action"></div><div id="enemy"></div></div>
 <div id="loading" hidden><i></i><small></small><b></b><span></span></div>
 <div id="menu">
 <section>
@@ -92,7 +109,7 @@ kbd{border:1px solid #bba475;box-shadow:0 0 0 2px #191717;padding:3px 7px;margin
 <path fill="currentColor" d="M0-11L7 0 0 11-7 0Z"/></svg>
 <small>The Pilgrim Road</small>
 <h1>The Tower</h1>
-<p>The market closes at dusk. Beyond the memorial, the lamps burn all night.</p>
+<p>Gather silverleaf before dusk. Beyond the market, twelve keepers guard the first seal.</p>
 <button id="start">Begin journey &nbsp; →</button>
 <details><summary>Controls &amp; settings</summary>
 <label>Mouse sensitivity <input id="sensitivity" type="range" min="10" max="250" step="5" value="100"><output id="amount"></output></label>
@@ -100,14 +117,16 @@ kbd{border:1px solid #bba475;box-shadow:0 0 0 2px #191717;padding:3px 7px;margin
 <dt>W A S D</dt><dd>Walk &nbsp; · &nbsp; Shift to sprint</dd>
 <dt>Mouse</dt><dd>Look &nbsp; · &nbsp; V to swap shoulder</dd>
 <dt>Space</dt><dd>Jump &nbsp; · &nbsp; Dodge in air to dash</dd>
-<dt>Left click / F</dt><dd>Sword strike on Floor 1</dd>
-<dt>C / Right click</dt><dd>Directional dodge</dd>
-<dt>E</dt><dd>Talk or read a notice</dd>
+<dt>Left click / F</dt><dd>Chain up to three sword strikes</dd>
+<dt>Q</dt><dd>Heavy cut · Stagger a keeper</dd>
+<dt>C / Right click</dt><dd>Dodge just before impact for bonus damage</dd>
+<dt>E</dt><dd>Gather, talk, read or open a chest</dd>
+<dt>H / B</dt><dd>Heal on Floor 1 / Buy silverleaf in town</dd>
 <dt>F6</dt><dd>Preview next animation in town</dd>
 <dt>L</dt><dd>Raise or lower lantern</dd>
 <dt>M</dt><dd>Toggle sound</dd>
 <dt>F8</dt><dd>Save last 5 seconds of camera data locally</dd>
-<dt>R / Esc</dt><dd>Return to gardens / Pause</dd>
-</dl></details><aside id="note">Playtest &nbsp; ◇ &nbsp; Ashen Veil</aside>
+<dt>R / Esc</dt><dd>Return with loot when safe / Pause</dd>
+</dl></details><aside id="note">Playtest &nbsp; ◇ &nbsp; Iron Vigil</aside>
 </section></div>
 </body></html>
