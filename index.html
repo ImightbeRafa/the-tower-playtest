@@ -31,12 +31,13 @@ section{margin-block:auto;padding-block:20px}
 label{display:flex;align-items:center;gap:13px;margin:18px 0 0;color:#ead2a4;font:14px 'Segoe UI',sans-serif}
 input{accent-color:#ddbf89;width:132px;cursor:pointer}
 output{font-variant-numeric:tabular-nums;color:white}
-#loading{inset:0;position:fixed;background:radial-gradient(ellipse at center,#202122,#090b10);text-align:center;display:grid;align-content:center;justify-items:center;gap:14px;z-index:5}
+#boot{font:600 12px Georgia;letter-spacing:.19em;text-transform:uppercase;color:#d2b68b}
+#boot,#loading{inset:0;position:fixed;background:radial-gradient(ellipse at center,#202122,#090b10);text-align:center;display:grid;align-content:center;justify-items:center;gap:14px;z-index:5}
 #loading[hidden],#hud[hidden],body:not(.playing) #hud{display:none}
 #loading small:before{display:none}
 #loading b{font:normal 36px Georgia;letter-spacing:.04em}
 #loading span{color:#ccc3ae}
-#loading i{width:20px;height:20px;border:1px solid #ddbf89;transform:rotate(45deg);margin-bottom:16px;animation:pulse 1s alternate infinite}
+#boot i,#loading i{width:20px;height:20px;border:1px solid #ddbf89;transform:rotate(45deg);margin-bottom:16px;animation:pulse 1s alternate infinite}
 @keyframes pulse{to{opacity:.25;transform:rotate(135deg)}}
 #hud{position:fixed;left:4%;top:5%;font:600 12px 'Segoe UI',sans-serif;text-shadow:0 1px 4px black;letter-spacing:.13em;color:#f3d697}
 #enemy{position:fixed;top:5%;left:50%;transform:translateX(-50%);text-align:center;color:#ffd6a3}
@@ -59,10 +60,27 @@ dl{margin-top:17px}
 #enemy.danger{color:#fff3be;background:linear-gradient(90deg,transparent,#8e2e12 30%,#8e2e12 70%,transparent)}
 #note{position:fixed;bottom:4%;right:4%;color:#fff2cf;font:600 10px 'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.25em}
 @media(max-height:710px){#crest,#note{display:none}details[open] dl{font-size:12px}section:has(details[open]) p{display:none}}
+#interact,#talk{position:fixed;left:50%;transform:translateX(-50%);z-index:1;color:#f3e8ce;text-align:center;pointer-events:none}
+#interact{bottom:13%;background:linear-gradient(90deg,transparent,#090d10da 15%,#090d10da 85%,transparent);padding:15px 50px;font-size:18px}
+kbd{border:1px solid #bba475;box-shadow:0 0 0 2px #191717;padding:3px 7px;margin-right:10px;color:#f2d199;font:600 13px Georgia}
+#talk{bottom:10%;padding:23px 36px;width:min(510px,86vw);background:linear-gradient(105deg,#101717f5,#211d19f5);border:1px solid #786340;outline:1px solid #c4a67970;outline-offset:-6px;box-shadow:0 10px 52px #0008}
+#talk small{justify-content:center}
+#talk small:after{content:'';width:38px;height:1px;background:currentColor}
+#talk h2{font:normal 30px Georgia;margin:8px}
+#talk p{max-width:none;margin:6px 0 17px}
+#talk ul{list-style:none;padding:0;text-align:left}
+#talk li{border-top:1px solid #baa47550;padding:9px;font-size:17px}
+#talk li:before{content:'◇';color:#e1bd7a;margin-right:12px}
+#talk footer{color:#d1b889;font:13px 'Segoe UI',sans-serif}
 </style>
-  <script type="module" crossorigin src="./assets/index-BXFeqyXT.js"></script>
+  <script type="module" crossorigin src="./assets/index-Cf6W6bQ0.js"></script>
 </head>
 <body>
+<div id="boot"><i></i><span>Opening the gate</span></div>
+<div id="interact" hidden><kbd>E</kbd><span></span></div>
+<aside id="talk" hidden aria-live="polite"><small></small><h2></h2><p></p>
+<ul><li>Herb bundles for the infirmary</li><li>A missing lamp at the threshold</li><li>Survey the western cloister</li></ul>
+<footer><kbd>E</kbd> Close</footer></aside>
 <div id="zone"></div><div id="hint"></div>
 <div id="blood"></div><div id="hud" hidden><div id="health"></div><div id="enemy"></div></div>
 <div id="loading" hidden><i></i><small></small><b></b><span></span></div>
@@ -84,10 +102,12 @@ dl{margin-top:17px}
 <dt>Space</dt><dd>Jump &nbsp; · &nbsp; Dodge in air to dash</dd>
 <dt>Left click / F</dt><dd>Sword strike on Floor 1</dd>
 <dt>C / Right click</dt><dd>Directional dodge</dd>
+<dt>E</dt><dd>Talk or read a notice</dd>
+<dt>F6</dt><dd>Preview next animation in town</dd>
 <dt>L</dt><dd>Raise or lower lantern</dd>
 <dt>M</dt><dd>Toggle sound</dd>
 <dt>F8</dt><dd>Save last 5 seconds of camera data locally</dd>
 <dt>R / Esc</dt><dd>Return to gardens / Pause</dd>
-</dl></details><aside id="note">Playtest &nbsp; ◇ &nbsp; Steady Orbit</aside>
+</dl></details><aside id="note">Playtest &nbsp; ◇ &nbsp; Ashen Veil</aside>
 </section></div>
 </body></html>

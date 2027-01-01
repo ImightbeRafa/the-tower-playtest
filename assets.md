@@ -1,0 +1,26 @@
+# Ashen Veil asset register
+
+The starting point is Steady Orbit, 282edcb. Only the two binary glTF packages below are new runtime asset files. The game makes no requests to outside asset hosts.
+
+## Material scans
+
+`tower/public/quarry.glb` contains eight tileable materials. Each has a diffuse, OpenGL normal and roughness JPEG. Source maps came from the 1K set. The roughness maps and denim were encoded at 512 pixels. Other maps are 1024 pixels. Source images were repacked using FFmpeg. Code in `surfaces.ts` balances their original color against the in-game tints. The authors released the assets under [Poly Haven’s CC0 terms](https://polyhaven.com/license).
+
+| Material | Source | Author credits |
+| --- | --- | --- |
+| Stone | [Medieval Blocks 02](https://polyhaven.com/a/medieval_blocks_02) | Rob Tuytel |
+| Timber | [Medieval Wood](https://polyhaven.com/a/medieval_wood) | Rob Tuytel |
+| Fabric | [Denim Fabric 03](https://polyhaven.com/a/denim_fabric_03) | colormass, Rico Cilliers |
+| Field | [Sparse Grass](https://polyhaven.com/a/sparse_grass) | Amal Kumar |
+| Road | [Mossy Cobblestone](https://polyhaven.com/a/mossy_cobblestone) | Sơn Nguyễn |
+| Plaster | [Rough Plaster 03](https://polyhaven.com/a/rough_plaster_03) | Rob Tuytel |
+| Dirt | [Stony Dirt Path](https://polyhaven.com/a/stony_dirt_path) | eye-candy.xyz |
+| Rock | [Rock Wall 04](https://polyhaven.com/a/rock_wall_04) | Dario Barresi, Charlotte Baglioni |
+
+## Character package
+
+`tower/src/cast.glb` uses original project meshes, equipment, skin weights and authored clips built with Codex. Mixamo joint names identify equivalent bones. No Mixamo animation or mesh was imported. Regenerate with `node scripts/rig-export.mjs` in `tower` after changes to costume.ts, rigModel.ts or rigClips.ts. Three.js, GLTFLoader and GLTFExporter use the [MIT license](https://github.com/mrdoob/three.js/blob/r170/LICENSE).
+
+## In-engine work
+
+Architecture, guild notices, stall signs, foliage, ground wear, embroidery, the cloudy sky, fog, the lantern and sentry breath were generated in project code with Codex. No external audio, fonts, character scans or music were added in this pass. The older cast remains available with the legacyRig query switch. Comparison screenshots are development evidence and excluded from the game build.

@@ -1,9 +1,9 @@
-# The Tower — Steady Orbit
+# The Tower — Ashen Veil
 
-[Play the current build in a desktop browser](https://the-tower-lantern-court.tangycup32768.chatgpt.site)
+[Play the browser build](https://the-tower-lantern-court.tangycup32768.chatgpt.site)
 
-This playtest targets intermittent wrong-way kicks during fast turns. Try a sideways swipe in the herb gardens, stop abruptly, then try a deliberate reversal. Repeat while sprinting and near the columns.
+Follow the mossy road through the stalls. The Adventurers’ Guild is on the left before the gate. Press **E** near residents or the noticeboard. Notices are placeholders. The first floor starts with the lantern raised. Press **L** to see what changes in the hall.
 
-If a kick returns, press F8 to save the last five seconds of camera data locally. The CSV contains frame timing, input mode, gain, angles, camera distance and relative mouse motion during play. It is never uploaded automatically.
+Use **F6** in town to cycle through the movement and combat clips, ending at live control. **Esc** opens settings. **F8** saves a local camera trace for troubleshooting. The game never sends the trace automatically.
 
-Compiled build from 282edcb. Serve the folder with a static HTTP server to play locally. See THREE-LICENSE.txt for Three.js attribution.
+Source revision 8bb2e3e. The link above tracks the latest playtest. To reproduce this version locally, serve the checked-out folder over HTTP in a WebGL2 browser. See [asset credits](assets.md) and [Three.js license](THREE-LICENSE.txt).
