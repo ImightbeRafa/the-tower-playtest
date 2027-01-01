@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Tower · Waybell</title>
+<title>The Tower · Resonance</title>
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
@@ -71,6 +71,7 @@ kbd{border:1px solid #bba475;box-shadow:0 0 0 2px #191717;padding:3px 7px;margin
 #talk p{max-width:none;margin:6px 0 17px}
 #talk ul{list-style:none;padding:0;text-align:left}
 #talk li{border-top:1px solid #baa47550;padding:9px;font-size:17px}
+@media(max-height:610px){#talk{padding:12px 22px;max-height:82vh;bottom:12%}#talk li{font-size:14px;padding:5px}#talk h2{font-size:22px}#talk p{font-size:14px;margin:5px}#talk ul{margin:6px 0}}
 #talk li:before{content:'◇';color:#e1bd7a;margin-right:12px}
 #talk footer{color:#d1b889;font:13px 'Segoe UI',sans-serif}
 #pack,#action{position:fixed;pointer-events:none;text-transform:uppercase;letter-spacing:.15em;font:600 11px/2 'Segoe UI',sans-serif;color:#ffe8ba;text-shadow:0 1px 4px black,0 0 10px black}
@@ -78,6 +79,7 @@ kbd{border:1px solid #bba475;box-shadow:0 0 0 2px #191717;padding:3px 7px;margin
 #pack svg{vertical-align:middle;margin-left:9px;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6}
 #pack b{font-weight:600}
 #pack div:first-child{color:#cbffe7}
+#pack u{display:block;color:#e7c28d;text-decoration:none}
 #pack em{font:500 11px 'Segoe UI',sans-serif;letter-spacing:.11em;color:#eee1c9}
 #action{text-align:center;position:static;color:#bdf9ed;margin-top:5px}
 body:not(.playing) #pack{display:none}
@@ -88,17 +90,24 @@ body:not(.playing) #pack{display:none}
 #hint{max-width:50%}
 @media(max-width:850px){#enemy{top:21%}#zone{max-width:38%}#pack,#hud{font-size:10px}}
 </style>
-  <script type="module" crossorigin src="./assets/index-Ch-AeREu.js"></script>
+  <script type="module" crossorigin src="./assets/index-DTlRq4y2.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-PJL3E218.css">
 </head>
 <body>
 <div id="boot"><i></i><span>Opening the gate</span></div>
 <div id="gather" hidden><kbd>E</kbd><span></span></div>
 <div id="pack"><div><span></span><svg viewBox="0 0 24 24"><path d="M5 19Q2 6 21 3Q20 19 5 19ZM2 22L16 9M10 14V9M10 14H15"/></svg></div>
-<div><b></b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="7"/><path d="M12 7l3 5-3 5-3-5z"/></svg></div><em></em></div>
+<div><b></b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="7"/><path d="M12 7l3 5-3 5-3-5z"/></svg></div><u></u><em></em></div>
 <div id="interact" hidden><kbd>E</kbd><span></span></div>
 <aside id="talk" hidden aria-live="polite"><small></small><h2></h2><p></p>
 <ul></ul>
 <footer><kbd>E</kbd> Close</footer></aside>
+<div id="experience"><strong></strong><i></i><span></span></div>
+<div id="disciplines" role="dialog" aria-label="Combat disciplines" hidden>
+<header></header><h2>Combat disciplines</h2>
+<article></article><output aria-live="polite"></output>
+<footer>1 – 3 &nbsp; Select &nbsp; / &nbsp; Enter &nbsp; Equip &nbsp; / &nbsp; U &nbsp; Improve &nbsp; / &nbsp; T &nbsp; Return</footer>
+<aside></aside></div>
 <div id="zone"></div><div id="hint"></div>
 <div id="blood"></div><div id="hud" hidden><div id="health"></div><div id="action"></div><div id="enemy"></div></div>
 <div id="loading" hidden><i></i><small></small><b></b><span></span></div>
@@ -110,7 +119,7 @@ body:not(.playing) #pack{display:none}
 <path fill="currentColor" d="M0-11L7 0 0 11-7 0Z"/></svg>
 <small>The Pilgrim Road</small>
 <h1>The Tower</h1>
-<p>Ask Nell to store your silverleaf. Read the guild notice before you descend. The old bells still answer.</p>
+<p>Press T to learn your first skill. Visit the market, then follow the road to the bronze gate.</p>
 <button id="start">Begin journey &nbsp; →</button>
 <details><summary>Controls &amp; settings</summary>
 <label>Mouse sensitivity <input id="sensitivity" type="range" min="10" max="250" step="5" value="100"><output id="amount"></output></label>
@@ -118,17 +127,19 @@ body:not(.playing) #pack{display:none}
 <dt>W A S D</dt><dd>Walk &nbsp; · &nbsp; Shift to sprint</dd>
 <dt>Mouse</dt><dd>Look &nbsp; · &nbsp; V to swap shoulder</dd>
 <dt>Space</dt><dd>Jump &nbsp; · &nbsp; Dodge in air to dash</dd>
-<dt>Left click / F</dt><dd>Chain up to three sword strikes</dd>
+<dt>Left click / F</dt><dd>Hold to chain sword cuts · Z toggles auto-strike</dd>
+<dt>T / G</dt><dd>Open disciplines / Use equipped skill</dd>
+<dt>J</dt><dd>Drink an iron tonic</dd>
 <dt>X</dt><dd>Parry just before impact · F or Q to counter</dd>
 <dt>Q</dt><dd>Heavy cut · Stagger a keeper</dd>
 <dt>C / Right click</dt><dd>Dodge just before impact for bonus damage</dd>
-<dt>E</dt><dd>Gather, trade, read, ring or open · 1 / 2 in shops</dd>
+<dt>E</dt><dd>Gather, trade, read, ring or open · 1 – 3 in shops</dd>
 <dt>H / B</dt><dd>Heal on Floor 1 / Buy silverleaf in town</dd>
 <dt>F6</dt><dd>Preview next animation in town</dd>
 <dt>L</dt><dd>Raise or lower lantern</dd>
 <dt>M</dt><dd>Toggle sound</dd>
 <dt>F8</dt><dd>Save last 5 seconds of camera data locally</dd>
 <dt>R / Esc</dt><dd>Return with loot when safe / Pause</dd>
-</dl></details><aside id="note">Playtest &nbsp; ◇ &nbsp; Waybell</aside>
+</dl></details><aside id="note">Playtest &nbsp; ◇ &nbsp; Resonance</aside>
 </section></div>
 </body></html>
