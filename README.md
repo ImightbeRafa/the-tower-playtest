@@ -1,6 +1,8 @@
-# The Tower — Resonance
+# The Tower — Afterlight
 
 [Play in a desktop browser](https://the-tower-lantern-court.tangycup32768.chatgpt.site)
+
+Visit Alden by the gate to accept contracts with E and 1–3. Return with proof to claim your crowns. The seal reward expands your satchel. Face violet bell-casters and parry their orbs with X to send them back.
 
 Read the guild notice beside Alden. It hints at a treasury behind a timed grate on the right side of the entry hall. Interact with the three bells using E.
 
@@ -21,6 +23,7 @@ Look for pale blue silverleaf at the edge of the herb beds. Follow the lamps pas
 | X | Timed parry, then F or Q to counter |
 | 1 / 2 / 3 | Trade with E first. Nell stores and sells leaves, Osric trades brass and upgrades your flask, Edda supplies wards and tonics. |
 | T / U | Open disciplines / improve the selected skill |
+| 1 / 2 / 3 in combat | Cast learned skills with independent cooldowns. Timed defenses reduce all timers by a second. Every third restores one vitality. |
 | G / J | Use equipped skill / drink a tonic to absorb a hit |
 | Z | Toggle automatic light strikes at nearby enemies in front |
 | Q | Heavy overhead cut to stagger a warden |
@@ -33,4 +36,4 @@ Look for pale blue silverleaf at the edge of the herb beds. Follow the lamps pas
 
 Defeat costs your satchel. Banked crowns, seals, recovered brass and stored leaves persist with browser storage. A ward protects against one hit and leaves storage on descent. Use F6 in town to preview animations and F8 to save a local camera trace.
 
-Source revision 2a0a685. The link tracks the latest build. To reproduce this branch, serve this folder over HTTP in a WebGL2 browser. [Asset credits](assets.md) and [Three.js license](THREE-LICENSE.txt).
+Source revision dd69424. The link tracks the latest build. To reproduce this branch, serve this folder over HTTP in a WebGL2 browser. [Asset credits](assets.md) and [Three.js license](THREE-LICENSE.txt).

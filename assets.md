@@ -23,6 +23,8 @@ The starting point is Steady Orbit, 282edcb. Only the two binary glTF packages b
 
 ## In-engine work
 
+Afterlight adds project-authored hanging bells, memorial stonework, caster effects, a skill display and procedural bell sounds.
+
 Resonance adds original project-authored crests, cloth detailing, skill icons, blade trails, spell geometry, pickup particles and synthesized combat sounds.
 
 Waybell adds procedural grass, a watercourse and splash rings, weathered stone shading, a cast-bronze bell puzzle, animated spike grate and synthesized metal sounds. All are authored in the project.

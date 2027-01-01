@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Tower · Resonance</title>
+<title>The Tower · Afterlight</title>
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
@@ -90,8 +90,8 @@ body:not(.playing) #pack{display:none}
 #hint{max-width:50%}
 @media(max-width:850px){#enemy{top:21%}#zone{max-width:38%}#pack,#hud{font-size:10px}}
 </style>
-  <script type="module" crossorigin src="./assets/index-DTlRq4y2.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-PJL3E218.css">
+  <script type="module" crossorigin src="./assets/index-CdfKkTtJ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BvSMn05J.css">
 </head>
 <body>
 <div id="boot"><i></i><span>Opening the gate</span></div>
@@ -102,14 +102,15 @@ body:not(.playing) #pack{display:none}
 <aside id="talk" hidden aria-live="polite"><small></small><h2></h2><p></p>
 <ul></ul>
 <footer><kbd>E</kbd> Close</footer></aside>
-<div id="experience"><strong></strong><i></i><span></span></div>
+<div id="objective"></div>
+<div id="experience"><div id="belt" hidden></div><strong></strong><i></i><span></span></div>
 <div id="disciplines" role="dialog" aria-label="Combat disciplines" hidden>
 <header></header><h2>Combat disciplines</h2>
-<article></article><output aria-live="polite"></output>
+<article></article><div class="rule">Cast with 1 – 3. Parries and perfect dodges shorten all cooldowns by 1s. Every third restores 1 vitality.</div><output aria-live="polite"></output>
 <footer>1 – 3 &nbsp; Select &nbsp; / &nbsp; Enter &nbsp; Equip &nbsp; / &nbsp; U &nbsp; Improve &nbsp; / &nbsp; T &nbsp; Return</footer>
 <aside></aside></div>
 <div id="zone"></div><div id="hint"></div>
-<div id="blood"></div><div id="hud" hidden><div id="health"></div><div id="action"></div><div id="enemy"></div></div>
+<div id="blood"></div><div id="hud" hidden><div id="health"></div><div id="embers"></div><div id="action"></div><div id="enemy"></div></div>
 <div id="loading" hidden><i></i><small></small><b></b><span></span></div>
 <div id="menu">
 <section>
@@ -119,7 +120,7 @@ body:not(.playing) #pack{display:none}
 <path fill="currentColor" d="M0-11L7 0 0 11-7 0Z"/></svg>
 <small>The Pilgrim Road</small>
 <h1>The Tower</h1>
-<p>Press T to learn your first skill. Visit the market, then follow the road to the bronze gate.</p>
+<p>Learn a skill with T. Find Alden on the left before the gate to take a guild contract.</p>
 <button id="start">Begin journey &nbsp; →</button>
 <details><summary>Controls &amp; settings</summary>
 <label>Mouse sensitivity <input id="sensitivity" type="range" min="10" max="250" step="5" value="100"><output id="amount"></output></label>
@@ -128,9 +129,10 @@ body:not(.playing) #pack{display:none}
 <dt>Mouse</dt><dd>Look &nbsp; · &nbsp; V to swap shoulder</dd>
 <dt>Space</dt><dd>Jump &nbsp; · &nbsp; Dodge in air to dash</dd>
 <dt>Left click / F</dt><dd>Hold to chain sword cuts · Z toggles auto-strike</dd>
-<dt>T / G</dt><dd>Open disciplines / Use equipped skill</dd>
+<dt>T / G</dt><dd>Train / Repeat equipped skill</dd>
+<dt>1 – 3</dt><dd>Cast learned skills on the floor · Choose offers in town</dd>
 <dt>J</dt><dd>Drink an iron tonic</dd>
-<dt>X</dt><dd>Parry just before impact · F or Q to counter</dd>
+<dt>X</dt><dd>Parry a blade or reflect an orb · F or Q to counter</dd>
 <dt>Q</dt><dd>Heavy cut · Stagger a keeper</dd>
 <dt>C / Right click</dt><dd>Dodge just before impact for bonus damage</dd>
 <dt>E</dt><dd>Gather, trade, read, ring or open · 1 – 3 in shops</dd>
@@ -140,6 +142,6 @@ body:not(.playing) #pack{display:none}
 <dt>M</dt><dd>Toggle sound</dd>
 <dt>F8</dt><dd>Save last 5 seconds of camera data locally</dd>
 <dt>R / Esc</dt><dd>Return with loot when safe / Pause</dd>
-</dl></details><aside id="note">Playtest &nbsp; ◇ &nbsp; Resonance</aside>
+</dl></details><aside id="note">Playtest &nbsp; ◇ &nbsp; Afterlight</aside>
 </section></div>
 </body></html>
