@@ -19,7 +19,7 @@ The starting point is Steady Orbit, 282edcb. Only the two binary glTF packages b
 
 ## Character package
 
-`tower/src/cast.glb` uses original project meshes, equipment, skin weights and authored clips built with Codex. Mixamo joint names identify equivalent bones. No Mixamo animation or mesh was imported. Regenerate with `node scripts/rig-export.mjs` in `tower` after changes to costume.ts, rigModel.ts or rigClips.ts. Three.js, GLTFLoader and GLTFExporter use the [MIT license](https://github.com/mrdoob/three.js/blob/r170/LICENSE).
+`tower/src/cast.glb` uses original project meshes, equipment, skin weights and authored clips built with Codex. Mixamo joint names identify equivalent bones. No Mixamo animation or mesh was imported. The Surveyor player meshes come from an editable Blender 5.2 scene created with Python and Codex. A new ImageGen waxed fabric map supplies clothing texture and bump detail. The reference illustration and Blender source are excluded from the playable build. Three.js, GLTFLoader and GLTFExporter use the [MIT license](https://github.com/mrdoob/three.js/blob/r170/LICENSE).
 
 ## In-engine work
 

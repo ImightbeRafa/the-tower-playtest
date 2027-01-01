@@ -1,8 +1,8 @@
-# The Tower — Broken Halo
+# The Tower — The Surveyor
 
 [Play in a desktop browser](https://the-tower-lantern-court.tangycup32768.chatgpt.site)
 
-The surveyor carries a broken brass dial. Six townspeople and three bell keepers have their own designs. Try the lantern in the entry hall and compare the silhouette of the first sentry with the warden below.
+The new Blender player wears a layered saffron cloak, a split coat and a broken brass survey dial. Use F6 in town to preview the animated model. Six townspeople and three bell keepers have their own designs. Try the lantern in the entry hall and compare the silhouette of the first sentry with the warden below.
 
 Look for pale blue silverleaf at the edge of the herb beds. Follow the lamps past the guild, cross the bronze gate and face the first sentry. Its chest is on the right. Take the stairs down, past the sunken hall, to find the warden and the first seal. Explore either wing for extra treasure.
 
@@ -22,4 +22,4 @@ Look for pale blue silverleaf at the edge of the herb beds. Follow the lamps pas
 
 Defeat costs your satchel. Only returned crowns and seals persist across reloads in this browser, when storage is enabled. The guild board is read-only. Use F6 in town to preview animations and F8 to save a local camera trace.
 
-Source revision 2438fb7. The link tracks the latest build. To reproduce this branch, serve this folder over HTTP in a WebGL2 browser. [Asset credits](assets.md) and [Three.js license](THREE-LICENSE.txt).
+Source revision 9b0621e. The link tracks the latest build. To reproduce this branch, serve this folder over HTTP in a WebGL2 browser. [Asset credits](assets.md) and [Three.js license](THREE-LICENSE.txt).
