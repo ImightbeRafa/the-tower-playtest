@@ -23,6 +23,8 @@ The starting point is Steady Orbit, 282edcb. Only the two binary glTF packages b
 
 ## In-engine work
 
+Stormcloth adds original Blender hair and face geometry, four simulated garment panels, revised town portraits, moving attacks, airborne evasion and a timed parry. The shared model now has ten looks and seventeen animations. Guard and deflection sounds are synthesized in the browser.
+
 Broken Halo rebuilds the surveyor, townspeople and bell keepers with original project-authored geometry, vertex paint, textile textures and lighting. The 3D package contains ten looks and sixteen clips. An original AI-generated concept image guided the design and is excluded from the runtime. The assets use the project's existing animation skeleton.
 
 The earlier Iron Vigil playtest added original walk, sprint, backhand and heavy cut animation, traveler equipment, silverleaf, hinged chests, lantern shafts and synthesized combat and pickup cues. That earlier package contained eight looks and sixteen clips.
