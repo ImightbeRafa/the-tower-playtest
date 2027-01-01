@@ -1,8 +1,8 @@
-# The Tower — Sunspire
+# The Tower — Forgefall
 
-[Play Sunspire](https://the-tower-lantern-court.tangycup32768.chatgpt.site)
+[Play Forgefall](https://the-tower-lantern-court.tangycup32768.chatgpt.site)
 
-Use a desktop browser with hardware acceleration. Choose a saved character or name a new traveler, pick a face, hair, tunic and starter weapon, then click Begin journey to enable mouse look and sound. Tab opens your pack and releases the mouse. Hover over any item to see changes in damage, speed, reach and vitality. Press Tab to resume. If pointer lock is denied, click to retry, or drag to look and use F for attacks.
+Use a desktop browser with hardware acceleration. Choose a saved character or name a new traveler, pick a face, hair, outfit, dyes, accessory and starter weapon, then click Begin journey to enable mouse look and sound. Tab opens your pack and releases the mouse. Hover over any item to see changes in damage, speed, reach and vitality. Press Tab to resume. If pointer lock is denied, click to retry, or drag to look and use F for attacks.
 
 Follow the birds and the road past the floating water and the memorials. Walk up to the bronze gate. Floor 1 loads directly into its own scene. To go back, turn around and walk up to the door behind you. Each visit starts a fresh encounter.
 
@@ -21,6 +21,7 @@ Follow the birds and the road past the floating water and the memorials. Walk up
 | T | Pause to train. Choose with 1–4, Enter or U to invest a token. Press T to resume. |
 | P | Field guide, seven lessons, your build, trading and enemy tactics |
 | Tab or I | Pack, worn gear, town storage and nearby shops. Q/E change tabs, arrows select, Enter uses, R stores, V sells, D drops. |
+| N | Open or close the town plan or dungeon survey |
 | K | Cycle the direction indicator for missing packs |
 | G / J | Use the equipped skill / drink an iron tonic to absorb one hit |
 | Z | Toggle automatic light strikes at nearby targets in front. Hold F for manual chains. |
@@ -38,10 +39,16 @@ Earn XP from kills and chests. The first keeper and chest give level two. Each l
 
 ## Packing for the descent
 
-Each character has an eight-slot pack, four equipment slots and 24 storage spaces in town. The starter always returns. Apples and eggs heal and briefly increase pace. Visit Nell for food, Osric for armor and Edda for weapons. Common and uncommon items can drop on Floor 1. Press E again after opening a chest to take its equipment.
+Each character has a 24-slot pack, four equipment slots and 72 storage spaces in town. The starter always returns. Apples and eggs heal and briefly increase pace. Visit Nell for food, Osric for armor and Edda for weapons. Common and uncommon items can drop on Floor 1. Press E again after opening a chest to take its equipment.
 
 On defeat, follow the compass to recover your pack. Die again before retrieving it and a marked keeper or a chest takes the earlier pack. Defeat that keeper or open that chest to reclaim it. K changes targets. XP and training persist. Extract with R when safe. Reloading mid-run can lose new drops. Look by the entrance for the last checkpoint loadout. Saves are local to this browser and origin. Older Afterlight progress is copied once into a separate slot on the same origin. Switch between characters from the town pause menu.
 
+At Edda or Osric press Tab and select gear in Pack or Worn. V sells, X twice scraps for keeper brass and U upgrades one piece. Edda tempers weapons and Osric reinforces armor. Tier II costs 2 brass and 6 crowns. Tier III costs another 6 brass and 18 crowns. Bound equipment stays with you. Look for marked supply crates and press E for brass.
+
+## Lantern trials
+
+On Floor 1, use N to track explored rooms and clues. Compare the west crossing in light and darkness. In the east, watch the glass under your feet. At the deep gate, study which seals change together and lower your lantern to see the target. Try these routes after the first chest. Deeper keepers can brace, lead a shot or sweep beyond your first dodge.
+
 Choose Fine detail under Controls & settings for sharper edges, Balanced for the default, or Light to reduce the graphics load. Press P for the field guide and enemy tactics.
 
-Source revision 3229973. The link tracks the latest build. To reproduce this branch, serve this folder over HTTP in a WebGL2 browser. [Asset credits](assets.md) and [Three.js license](THREE-LICENSE.txt).
+Source revision 6b17b92. The link tracks the latest build. To reproduce this branch, serve this folder over HTTP in a WebGL2 browser. [Asset credits](assets.md) and [Three.js license](THREE-LICENSE.txt).

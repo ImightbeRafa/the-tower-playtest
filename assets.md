@@ -40,3 +40,5 @@ Architecture, guild notices, stall signs, foliage, ground wear, embroidery, the 
 Foundry adds project-authored weapon and apparel variants, jump and kick poses, a character viewer, bronze heron fountains, ruined cistern masks, garden hens, inventory icons and procedural weapon, creature and fountain sounds. No third-party music or new external assets were used.
 
 Sunspire adds project-authored arcades, gilded astronomical machinery, market decorations, undercity windows, enemy equipment and attack warnings, inventory icons, a field guide and equipment finishes. All new meshes, effects and icons are generated in project code.
+
+Forgefall adds project-authored combat clips in cast.glb, outfit variations, procedural spillway water, salvage markers, lantern mechanisms and SVG survey maps.

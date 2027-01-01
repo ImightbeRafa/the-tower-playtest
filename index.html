@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Tower · Sunspire</title>
+<title>The Tower · Forgefall</title>
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
@@ -90,8 +90,8 @@ body:not(.playing) #pack{display:none}
 #hint{max-width:50%}
 @media(max-width:850px){#enemy{top:21%}#zone{max-width:38%}#pack,#hud{font-size:10px}}
 </style>
-  <script type="module" crossorigin src="./assets/index-BF_P_xxv.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-3X4Z-j0F.css">
+  <script type="module" crossorigin src="./assets/index-D_FBWcYs.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DfRx11Sv.css">
 </head>
 <body>
 <div id="boot"><i></i><span>Opening the gate</span></div>
@@ -117,6 +117,7 @@ body:not(.playing) #pack{display:none}
     <div class="registerNote">Saved in this browser on this device</div>
   </section>
 </div>
+<div id="survey" hidden role="dialog" aria-label="Survey map"></div><div id="cipher" hidden></div>
 <div id="guide" role="dialog" aria-label="Field guide" hidden></div>
 <button id="retry" hidden>Click to capture mouse &nbsp; · &nbsp; or drag to look</button>
 <div id="kit" role="dialog" aria-label="Equipment and inventory" hidden></div>
@@ -145,7 +146,7 @@ body:not(.playing) #pack{display:none}
 <path fill="currentColor" d="M0-11L7 0 0 11-7 0Z"/></svg>
 <small>The Pilgrim Road</small>
 <h1>The Tower</h1>
-<p>Follow the road to the tower. Press P for your field guide or Tab to inspect your gear.</p>
+<p>Follow the road to the tower. P opens the field guide, N the survey and Tab your pack.</p>
 <button id="start">Begin journey &nbsp; →</button>
 <button id="switchFile" hidden>Switch character</button><details><summary>Controls &amp; settings</summary>
 <label>Mouse sensitivity <input id="sensitivity" type="range" min="10" max="250" step="5" value="100"><output id="amount"></output></label>
@@ -167,10 +168,11 @@ body:not(.playing) #pack{display:none}
 <dt>K</dt><dd>Cycle lost packs</dd>
 <dt>H / B</dt><dd>Heal on Floor 1 / Buy silverleaf in town</dd>
 <dt>F6</dt><dd>Preview next animation in town</dd>
+<dt>N</dt><dd>Survey map and lantern clues</dd>
 <dt>L</dt><dd>Raise or lower lantern</dd>
 <dt>M</dt><dd>Toggle sound</dd>
 <dt>F8</dt><dd>Save last 5 seconds of camera data locally</dd>
 <dt>R / Esc</dt><dd>Return with loot when safe / Pause</dd>
-</dl></details><aside id="note">Playtest &nbsp; ◇ &nbsp; Sunspire</aside>
+</dl></details><aside id="note">Playtest &nbsp; ◇ &nbsp; Forgefall</aside>
 </section></div>
 </body></html>
