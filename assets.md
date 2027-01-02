@@ -42,3 +42,5 @@ Foundry adds project-authored weapon and apparel variants, jump and kick poses, 
 Sunspire adds project-authored arcades, gilded astronomical machinery, market decorations, undercity windows, enemy equipment and attack warnings, inventory icons, a field guide and equipment finishes. All new meshes, effects and icons are generated in project code.
 
 Forgefall adds project-authored combat clips in cast.glb, outfit variations, procedural spillway water, salvage markers, lantern mechanisms and SVG survey maps.
+
+Vigil Road adds original SVG line art for the prologue and guide, procedural memorial and gate decorations, and in-game text dialogue.

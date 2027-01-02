@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Tower · Forgefall</title>
+<title>The Tower · Vigil Road</title>
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
@@ -90,8 +90,8 @@ body:not(.playing) #pack{display:none}
 #hint{max-width:50%}
 @media(max-width:850px){#enemy{top:21%}#zone{max-width:38%}#pack,#hud{font-size:10px}}
 </style>
-  <script type="module" crossorigin src="./assets/index-D_FBWcYs.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DfRx11Sv.css">
+  <script type="module" crossorigin src="./assets/index-B6PwGd53.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-JpJyGlWg.css">
 </head>
 <body>
 <div id="boot"><i></i><span>Opening the gate</span></div>
@@ -146,8 +146,15 @@ body:not(.playing) #pack{display:none}
 <path fill="currentColor" d="M0-11L7 0 0 11-7 0Z"/></svg>
 <small>The Pilgrim Road</small>
 <h1>The Tower</h1>
-<p>Follow the road to the tower. P opens the field guide, N the survey and Tab your pack.</p>
+<div id="prologue" hidden>
+<div class="engraving" aria-hidden="true"></div>
+<p>The Tower stood before humankind.</p>
+<p>The first pilgrims came to pray. Some came home stronger, wiser, and richer. Soon, people from every corner of the world took the pilgrim road.</p>
+<p>Inside, they found a maze, level beneath level.</p>
+</div>
+<p id="wayfinding">Follow the road to the tower. P opens the field guide, N the survey and Tab your pack.</p>
 <button id="start">Begin journey &nbsp; →</button>
+<button id="replay" aria-controls="prologue">Read prologue</button>
 <button id="switchFile" hidden>Switch character</button><details><summary>Controls &amp; settings</summary>
 <label>Mouse sensitivity <input id="sensitivity" type="range" min="10" max="250" step="5" value="100"><output id="amount"></output></label>
 <label>Render quality <select id="quality"><option value="light">Light</option><option value="balanced" selected>Balanced</option><option value="fine">Fine detail</option></select></label>
@@ -173,6 +180,6 @@ body:not(.playing) #pack{display:none}
 <dt>M</dt><dd>Toggle sound</dd>
 <dt>F8</dt><dd>Save last 5 seconds of camera data locally</dd>
 <dt>R / Esc</dt><dd>Return with loot when safe / Pause</dd>
-</dl></details><aside id="note">Playtest &nbsp; ◇ &nbsp; Forgefall</aside>
+</dl></details><aside id="note">Playtest &nbsp; ◇ &nbsp; Vigil Road</aside>
 </section></div>
 </body></html>

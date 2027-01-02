@@ -1,6 +1,6 @@
-# The Tower — Forgefall
+# The Tower — Vigil Road
 
-[Play Forgefall](https://the-tower-lantern-court.tangycup32768.chatgpt.site)
+[Play Vigil Road](https://the-tower-lantern-court.tangycup32768.chatgpt.site)
 
 Use a desktop browser with hardware acceleration. Choose a saved character or name a new traveler, pick a face, hair, outfit, dyes, accessory and starter weapon, then click Begin journey to enable mouse look and sound. Tab opens your pack and releases the mouse. Hover over any item to see changes in damage, speed, reach and vitality. Press Tab to resume. If pointer lock is denied, click to retry, or drag to look and use F for attacks.
 
@@ -33,6 +33,15 @@ Follow the birds and the road past the floating water and the memorials. Walk up
 
 Mouse sensitivity is saved in the browser when storage is available. The new 100% is about 46% of the previous speed.
 
+## Voices on the pilgrim road
+
+Each character sees the prologue once. Replay it from the pause menu. Press N for a street plan and approach the blue markers. Press E to speak, then E again to close.
+
+- Start with the herbalist by the gardens. Find the porter and pilgrim on the road between the stalls.
+- At Memorial Court, read the brass memorial left of the gate. Compare the groundskeeper’s account on the right with the herbalist’s.
+- Ask Alden at the guild desk about the signed return. Meet the guard on the right of the bronze gate before walking through.
+- P then 5 opens Lore. P then 1 suggests a next step based on contracts, training and gear.
+
 ## Disciplines
 
 Earn XP from kills and chests. The first keeper and chest give level two. Each level from 2 to 17 grants a token. Each weapon starts at rank one. Spend four tokens in a branch for its active skill, three-hit combo, extra damage and aerial attack, in that order. To use a skill equip the matching weapon and press G. No class lock. The four skills are Farshot, Bellfire, Veilstep and Sundering Cut.
@@ -49,6 +58,6 @@ At Edda or Osric press Tab and select gear in Pack or Worn. V sells, X twice scr
 
 On Floor 1, use N to track explored rooms and clues. Compare the west crossing in light and darkness. In the east, watch the glass under your feet. At the deep gate, study which seals change together and lower your lantern to see the target. Try these routes after the first chest. Deeper keepers can brace, lead a shot or sweep beyond your first dodge.
 
-Choose Fine detail under Controls & settings for sharper edges, Balanced for the default, or Light to reduce the graphics load. Press P for the field guide and enemy tactics.
+Choose Fine detail under Controls & settings for sharper edges, Balanced for the default, or Light to reduce the graphics load.
 
-Source revision 6b17b92. The link tracks the latest build. To reproduce this branch, serve this folder over HTTP in a WebGL2 browser. [Asset credits](assets.md) and [Three.js license](THREE-LICENSE.txt).
+Source revision 1f7e521. The link tracks the latest build. To reproduce this branch, serve this folder over HTTP in a WebGL2 browser. [Asset credits](assets.md) and [Three.js license](THREE-LICENSE.txt).
